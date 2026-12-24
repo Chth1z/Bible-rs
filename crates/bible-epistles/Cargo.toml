@@ -1,0 +1,13 @@
+[package]
+name = "bible-epistles"
+version = "2.0.0"
+edition = "2024"
+authors = ["Chth1z <chth1z@proton.me>"]
+description = "Books 45-65 (Romans through Jude): All 13 Pauline Epistles and 8 General Epistles deeply handcrafted in zero-dependency #![no_std] Rust."
+license = "MIT"
+
+[dependencies]
+bible-core = { path = "../bible-core" }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

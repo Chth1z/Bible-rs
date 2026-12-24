@@ -4,51 +4,99 @@ version = 4
 
 [[package]]
 name = "bible-core"
-version = "1.0.0"
+version = "2.0.0"
+
+[[package]]
+name = "bible-deuterocanon"
+version = "2.0.0"
+dependencies = [
+ "bible-core",
+]
+
+[[package]]
+name = "bible-epistles"
+version = "2.0.0"
+dependencies = [
+ "bible-core",
+]
 
 [[package]]
 name = "bible-genesis"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "bible-core",
 ]
 
 [[package]]
 name = "bible-history"
-version = "1.0.0"
+version = "2.0.0"
+dependencies = [
+ "bible-core",
+]
+
+[[package]]
+name = "bible-john"
+version = "2.0.0"
+dependencies = [
+ "bible-core",
+]
+
+[[package]]
+name = "bible-orthodox"
+version = "2.0.0"
 dependencies = [
  "bible-core",
 ]
 
 [[package]]
 name = "bible-prophets"
-version = "1.0.0"
+version = "2.0.0"
+dependencies = [
+ "bible-core",
+]
+
+[[package]]
+name = "bible-revelation"
+version = "2.0.0"
 dependencies = [
  "bible-core",
 ]
 
 [[package]]
 name = "bible-rs"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "bible-core",
+ "bible-deuterocanon",
+ "bible-epistles",
  "bible-genesis",
  "bible-history",
+ "bible-john",
+ "bible-orthodox",
  "bible-prophets",
+ "bible-revelation",
+ "bible-synoptics",
  "bible-torah",
  "bible-wisdom",
 ]
 
 [[package]]
+name = "bible-synoptics"
+version = "2.0.0"
+dependencies = [
+ "bible-core",
+]
+
+[[package]]
 name = "bible-torah"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "bible-core",
 ]
 
 [[package]]
 name = "bible-wisdom"
-version = "1.0.0"
+version = "2.0.0"
 dependencies = [
  "bible-core",
 ]

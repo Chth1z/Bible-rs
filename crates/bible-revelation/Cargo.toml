@@ -1,0 +1,13 @@
+[package]
+name = "bible-revelation"
+version = "2.0.0"
+edition = "2024"
+authors = ["Chth1z <chth1z@proton.me>"]
+description = "Book 66 (Revelation): All 22 chapters deeply handcrafted under #![forbid(unsafe_code)] in zero-dependency #![no_std] Rust."
+license = "MIT"
+
+[dependencies]
+bible-core = { path = "../bible-core" }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

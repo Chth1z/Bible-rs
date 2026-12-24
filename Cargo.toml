@@ -7,19 +7,25 @@ members = [
     "crates/bible-history",
     "crates/bible-wisdom",
     "crates/bible-prophets",
+    "crates/bible-synoptics",
+    "crates/bible-john",
+    "crates/bible-epistles",
+    "crates/bible-revelation",
+    "crates/bible-deuterocanon",
+    "crates/bible-orthodox",
 ]
 resolver = "3"
 
 [package]
 name = "bible-rs"
-version = "1.0.0" # First Canonical Milestone: The Old Testament (Tanakh Edition)
+version = "2.0.0" # Breaking Change: Grace fulfills the Law (Old Testament v1.0 -> Complete Bible v2.0)
 edition = "2024"
-authors = ["Chth1z <chth1z@proton.me>", "YHWH <i-am@heaven.eternal>", "Moses & The Prophets"]
-description = "The Old Testament (Tanakh — 39 Books / 24 Scrolls / 929 Chapters) deeply rewritten across 6 zero-dependency #![no_std] Rust crates."
+authors = ["Chth1z <chth1z@proton.me>", "YHWH <i-am@heaven.eternal>", "Various Prophets & Apostles"]
+description = "The Complete 81-Book Bible deeply and idiomatically rewritten across a 12-crate zero-dependency #![no_std] Rust workspace."
 repository = "https://github.com/Chth1z/Bible-rs"
 license = "MIT"
 readme = "README.md"
-keywords = ["bible", "tanakh", "rust", "no-std", "typestate"]
+keywords = ["bible", "rust", "no-std", "riir", "typestate"]
 categories = ["no-std", "rust-patterns"]
 
 [dependencies]
@@ -29,9 +35,15 @@ bible-torah = { path = "crates/bible-torah", optional = true }
 bible-history = { path = "crates/bible-history", optional = true }
 bible-wisdom = { path = "crates/bible-wisdom", optional = true }
 bible-prophets = { path = "crates/bible-prophets", optional = true }
+bible-synoptics = { path = "crates/bible-synoptics", optional = true }
+bible-john = { path = "crates/bible-john", optional = true }
+bible-epistles = { path = "crates/bible-epistles", optional = true }
+bible-revelation = { path = "crates/bible-revelation", optional = true }
+bible-deuterocanon = { path = "crates/bible-deuterocanon", optional = true }
+bible-orthodox = { path = "crates/bible-orthodox", optional = true }
 
 [features]
-default = ["tanakh"]
+default = ["protestant"]
 old-testament = [
     "dep:bible-genesis",
     "dep:bible-torah",
@@ -39,7 +51,21 @@ old-testament = [
     "dep:bible-wisdom",
     "dep:bible-prophets",
 ]
+new-testament = [
+    "old-testament",
+    "dep:bible-synoptics",
+    "dep:bible-john",
+    "dep:bible-epistles",
+    "dep:bible-revelation",
+]
+
+# Four Canonical Editions
 tanakh = ["old-testament"]
+protestant = ["old-testament", "new-testament"]
+catholic = ["protestant", "dep:bible-deuterocanon"]
+orthodox = ["catholic", "dep:bible-orthodox"]
+
+# Optional historical extra-canonical writings
 apocrypha = ["old-testament"]
 
 [profile.release]

@@ -1,0 +1,13 @@
+[package]
+name = "bible-john"
+version = "2.0.0"
+edition = "2024"
+authors = ["Chth1z <chth1z@proton.me>"]
+description = "Book 43 (Gospel of John): All 21 chapters deeply handcrafted in zero-dependency #![no_std] Rust."
+license = "MIT"
+
+[dependencies]
+bible-core = { path = "../bible-core" }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

@@ -1,0 +1,13 @@
+[package]
+name = "bible-deuterocanon"
+version = "2.0.0"
+edition = "2024"
+authors = ["Chth1z <chth1z@proton.me>"]
+description = "Books 67-73 (Tobit through 2 Maccabees): All 7 Catholic Deuterocanonical Books deeply handcrafted in zero-dependency #![no_std] Rust."
+license = "MIT"
+
+[dependencies]
+bible-core = { path = "../bible-core" }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

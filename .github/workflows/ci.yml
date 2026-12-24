@@ -10,8 +10,8 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  tanakh-workspace:
-    name: Old Testament / Tanakh (6 Crates · 39 Books · 929 Chapters)
+  workspace-crates:
+    name: All 12 Canonical Crates (81 Books + 46 compile_fail Proofs)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,4 +22,32 @@ jobs:
       - run: cargo test --workspace --all-features
       - run: cargo test --workspace --all-features --doc
       - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
-      - run: cargo run -- verify
+
+  canon-matrix:
+    name: Edition (${{ matrix.canon }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - canon: "Tanakh (39 Books / 6 Crates)"
+            flags: "--no-default-features --features tanakh"
+          - canon: "Protestant (66 Books / 10 Crates)"
+            flags: ""
+          - canon: "Catholic (73 Books / 11 Crates)"
+            flags: "--features catholic"
+          - canon: "Orthodox (81 Books / 12 Crates)"
+            flags: "--features orthodox"
+          - canon: "All Features (+Apocrypha)"
+            flags: "--all-features"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - run: cargo test ${{ matrix.flags }}
+      - run: cargo clippy --all-targets ${{ matrix.flags }} -- -D warnings
+      - run: |
+          cargo run ${{ matrix.flags }}
+          cargo run ${{ matrix.flags }} -- verify
+          cargo run ${{ matrix.flags }} -- canon

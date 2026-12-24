@@ -1,6 +1,6 @@
 [package]
 name = "bible-wisdom"
-version = "1.0.0"
+version = "2.0.0"
 edition = "2024"
 authors = ["Chth1z <chth1z@proton.me>"]
 description = "Books 18-22 (Job, Psalms, Proverbs, Ecclesiastes, Song of Solomon): Wisdom & Poetry deeply handcrafted in zero-dependency #![no_std] Rust."
