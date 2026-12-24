@@ -1,0 +1,51 @@
+[workspace]
+members = [
+    ".",
+    "crates/bible-core",
+    "crates/bible-genesis",
+    "crates/bible-torah",
+    "crates/bible-history",
+    "crates/bible-wisdom",
+    "crates/bible-prophets",
+]
+resolver = "3"
+
+[package]
+name = "bible-rs"
+version = "1.0.0" # First Canonical Milestone: The Old Testament (Tanakh Edition)
+edition = "2024"
+authors = ["Chth1z <chth1z@proton.me>", "YHWH <i-am@heaven.eternal>", "Moses & The Prophets"]
+description = "The Old Testament (Tanakh — 39 Books / 24 Scrolls / 929 Chapters) deeply rewritten across 6 zero-dependency #![no_std] Rust crates."
+repository = "https://github.com/Chth1z/Bible-rs"
+license = "MIT"
+readme = "README.md"
+keywords = ["bible", "tanakh", "rust", "no-std", "typestate"]
+categories = ["no-std", "rust-patterns"]
+
+[dependencies]
+bible-core = { path = "crates/bible-core" }
+bible-genesis = { path = "crates/bible-genesis", optional = true }
+bible-torah = { path = "crates/bible-torah", optional = true }
+bible-history = { path = "crates/bible-history", optional = true }
+bible-wisdom = { path = "crates/bible-wisdom", optional = true }
+bible-prophets = { path = "crates/bible-prophets", optional = true }
+
+[features]
+default = ["tanakh"]
+old-testament = [
+    "dep:bible-genesis",
+    "dep:bible-torah",
+    "dep:bible-history",
+    "dep:bible-wisdom",
+    "dep:bible-prophets",
+]
+tanakh = ["old-testament"]
+apocrypha = ["old-testament"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

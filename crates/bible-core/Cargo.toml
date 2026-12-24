@@ -1,0 +1,10 @@
+[package]
+name = "bible-core"
+version = "1.0.0"
+edition = "2024"
+authors = ["Chth1z <chth1z@proton.me>", "YHWH <i-am@heaven.eternal>"]
+description = "Unified #![no_std] theological & narrative type ontology connecting Genesis 1:1 through Revelation 22:21 in pure Rust."
+license = "MIT"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
